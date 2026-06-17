@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA-friendly fallback is not needed (Astro is static multi-page),
+# but a 404 page redirect is good practice if one is added later.

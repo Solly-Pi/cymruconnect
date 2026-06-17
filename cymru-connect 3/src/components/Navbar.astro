@@ -1,0 +1,111 @@
+---
+// Sticky navigation bar. Includes a mobile hamburger menu that toggles
+// a full-width dropdown panel via a small inline script (no framework needed).
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#services', label: 'Services' },
+  { href: '#packages', label: 'Packages' },
+  { href: '#testimonials', label: 'Reviews' },
+  { href: '#wisp', label: 'WISP' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="fixed top-0 left-0 w-full z-50 border-b border-line/60 bg-midnight/80 backdrop-blur-xl">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#top" class="flex items-center gap-2.5 group">
+      <span class="relative w-9 h-9 flex items-center justify-center rounded-lg bg-gradient-to-br from-cyan-glow to-cyan-deep shadow-glow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" stroke="#070B14" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="2.5" fill="#070B14"/>
+        </svg>
+      </span>
+      <span class="font-display font-semibold text-lg tracking-tight">
+        Cymru <span class="text-cyan-glow">Connect</span>
+      </span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden lg:flex items-center gap-9 text-sm font-medium text-white/80">
+      {links.map((link) => (
+        <li>
+          <a href={link.href} class="hover:text-cyan-glow transition-colors duration-200">
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="hidden lg:block">
+      <a href="#contact" class="btn-primary">Get a Quote</a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="menu-toggle"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      class="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-lg border border-line"
+    >
+      <svg id="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+      <svg id="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" class="hidden">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu panel -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-line/60 bg-midnight/95 backdrop-blur-xl">
+    <ul class="flex flex-col px-6 py-6 gap-5 text-base font-medium">
+      {links.map((link) => (
+        <li>
+          <a href={link.href} class="mobile-link block py-1 text-white/85 hover:text-cyan-glow transition-colors">
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li class="pt-2">
+        <a href="#contact" class="mobile-link btn-primary w-full">Get a Quote</a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  // Toggles the mobile menu open/closed and swaps the hamburger/close icons.
+  // Also closes the menu automatically when a link inside it is clicked.
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  function closeMenu() {
+    menu?.classList.add('hidden');
+    iconOpen?.classList.remove('hidden');
+    iconClose?.classList.add('hidden');
+    toggle?.setAttribute('aria-expanded', 'false');
+  }
+
+  function openMenu() {
+    menu?.classList.remove('hidden');
+    iconOpen?.classList.add('hidden');
+    iconClose?.classList.remove('hidden');
+    toggle?.setAttribute('aria-expanded', 'true');
+  }
+
+  toggle?.addEventListener('click', () => {
+    const isHidden = menu?.classList.contains('hidden');
+    if (isHidden) openMenu();
+    else closeMenu();
+  });
+
+  document.querySelectorAll('.mobile-link').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+</script>
