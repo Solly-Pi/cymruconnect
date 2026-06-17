@@ -1,0 +1,95 @@
+---
+// Services section: four cards covering the company's core offerings,
+// each with an icon, description, and Learn More button. The WISP card
+// is visually flagged as "Coming Soon" rather than presented as live.
+const services = [
+  {
+    title: 'Web Design',
+    description: 'Modern websites for small businesses, trades, creatives and community organisations.',
+    icon: 'web',
+  },
+  {
+    title: 'CCTV Installation',
+    description: 'Reliable CCTV setup for homes, businesses, workshops and local sites.',
+    icon: 'cctv',
+  },
+  {
+    title: 'Social Media Management',
+    description: 'Help with posts, content, branding and keeping businesses active online.',
+    icon: 'social',
+  },
+  {
+    title: 'WISP / Rural Internet',
+    description: 'Future wireless internet services for rural homes, farms, workshops and communities.',
+    icon: 'wisp',
+    comingSoon: true,
+  },
+];
+---
+
+<section id="services" class="relative py-24 lg:py-32 border-t border-line/40">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="max-w-2xl reveal">
+      <span class="eyebrow mb-5">What We Do</span>
+      <h2 class="text-3xl lg:text-4xl font-bold leading-tight">Services built around real local needs</h2>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {services.map((service, i) => (
+        <div
+          class="glass-card p-7 flex flex-col group hover:border-cyan-glow/40 hover:shadow-glow transition-all duration-300 reveal"
+          style={`animation-delay: ${i * 0.1}s;`}
+        >
+          {service.comingSoon && (
+            <span class="absolute top-5 right-5 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-dragon/15 text-dragon border border-dragon/30">
+              Coming Soon
+            </span>
+          )}
+
+          <div class="w-12 h-12 rounded-xl bg-cyan-glow/10 border border-cyan-glow/20 flex items-center justify-center mb-6 group-hover:bg-cyan-glow/20 transition-colors">
+            {service.icon === 'web' && (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18M12 3c2.5 2.5 3.5 6 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-6-3.5-9s1-6.5 3.5-9z"/>
+              </svg>
+            )}
+            {service.icon === 'cctv' && (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 8l8-3 8 3v3c0 5-3.5 8-8 9-4.5-1-8-4-8-9V8z"/>
+                <circle cx="11" cy="11" r="2.2"/>
+              </svg>
+            )}
+            {service.icon === 'social' && (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="12" r="2.5"/>
+                <circle cx="18" cy="5" r="2.5"/>
+                <circle cx="18" cy="19" r="2.5"/>
+                <path d="M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4"/>
+              </svg>
+            )}
+            {service.icon === 'wisp' && (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5a10 10 0 0 1 14 0"/>
+                <path d="M8.5 16a5.5 5.5 0 0 1 7 0"/>
+                <circle cx="12" cy="19.5" r="1.3" fill="#22D3EE" stroke="none"/>
+              </svg>
+            )}
+          </div>
+
+          <h3 class="text-lg font-semibold mb-2.5">{service.title}</h3>
+          <p class="text-sm text-white/65 leading-relaxed flex-1">{service.description}</p>
+
+          <a
+            href="#contact"
+            class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-glow hover:gap-2.5 transition-all duration-200"
+          >
+            Learn More
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
